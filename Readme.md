@@ -157,9 +157,3 @@ For production, set `SECRET_KEY` via an environment variable (it is currently ha
 
 ---
 
-## Notes
-
-- This was built as an internal tool; several admin pages (View Users, Edit Trend, Notifications,
-  password reset) are partial stubs.
-- The previously committed virtual environment (`flask_env/`) and credential files have been
-  removed from version control in this public release.
