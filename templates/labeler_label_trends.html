@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Label Trends</title>
+    <style>
+        :root {
+            --background-dark: #0F0F0F; 
+            --card-background: rgba(255, 255, 255, 0.05);
+            --primary: #373a39;
+            --text-light: #ffffff;
+            --selected-border: #ff4444; 
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background-color: var(--background-dark);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .title-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-light);
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .logo img {
+            height: 1.8rem;
+        }
+
+        .trend-container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 0.5rem;
+        }
+
+        .trend-label {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin: 0;
+            letter-spacing: 0.1rem;
+        }
+
+        .trend-name {
+        font-size: 1.2rem;
+        font-weight: normal;
+        color: var(--text-light);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        text-decoration: none; 
+    }
+
+        .trend-name img {
+            width: 16px;
+            height: 16px;
+            margin-left: 5px;
+        }
+
+        .toolbar .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toolbar button {
+            background-color: #ffffff; 
+            color: #1a1a2e; 
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            margin-left: 0.5rem;
+        }
+
+        .toolbar button:first-child {
+            background-color: #1a1a2e;
+            color: #ffffff; 
+            border: 1px solid #ffffff; 
+        }
+
+        .toolbar button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px); 
+        }
+
+        .content {
+            flex: 1;
+            overflow-y: auto; 
+            padding: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px;
+        }
+
+        .grid-item {
+            position: relative;
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .grid-item.selected {
+            border-color: var(--selected-border);
+            border-width: 4px; 
+            border-style: solid;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; 
+            max-width: 95vw; 
+            max-height: 95vh;
+        }
+
+        .grid-item .checkmark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid var(--text-light);
+            background-color: rgba(0, 0, 0, 0.6); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 2rem;
+            font-weight: bold;
+            visibility: hidden;
+            z-index: 2;
+        }
+
+        input[type="checkbox"]:checked + label .grid-item .checkmark {
+            visibility: visible;
+        }
+
+        .grid-item.selected .checkmark {
+            visibility: visible; 
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div class="title-container">
+            <h1 class="logo">
+                <img src="{{ url_for('static', filename='icons/SYFT-logo-white-on-transparent.png') }}" alt="Syft Logo">
+            </h1>
+            <div class="trend-container">
+                <p class="trend-label">TREND</p>
+                <a class="trend-name" href="{{ trend_reference_url }}" target="_blank">
+                    {{ trend_name }}
+                    <img width="24" height="24" src="https://img.icons8.com/material-rounded/24/FFFFFF/external-link.png" alt="external-link"/>
+                </a>
+            </div>
+        </div>
+        <div class="toolbar-actions">
+            <form action="{{ url_for('labeler_dashboard') }}" method="GET" style="margin: 0;">
+                <button type="submit" class="return-btn">Return to Dashboard</button>
+            </form>
+            <button type="submit" form="label-trends-form" class="submit-btn">Submit</button>
+        </div>
+    </div>
+    
+    <div class="content">
+        <form id="label-trends-form" action="/labeler/label-trends" method="POST">
+            <div class="grid-container">
+                {% for img_key, img_url in session["image_urls"] %}
+                <div class="grid-item" onclick="toggleSelect(this)">
+                    <div class="checkmark">✔</div>
+                    <img src="{{ img_url }}" alt="Image {{ loop.index }}">
+                    <input type="checkbox" name="selected_images" id="image{{ loop.index }}" value="{{ img_key }}" style="display: none;">
+                </div>
+                {% endfor %}
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function toggleSelect(item) {
+            const checkbox = item.querySelector('input[type="checkbox"]');
+            if (checkbox.checked) {
+                checkbox.checked = false;
+                item.classList.remove('selected');
+            } else {
+                checkbox.checked = true;
+                item.classList.add('selected');
+            }
+        }
+    </script>
+</body>
+</html>

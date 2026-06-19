@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <style>
+        :root {
+            --background-dark: #0F0F0F;
+            --box-dark: #2B2B2B;
+            --text-light: #ffffff;
+            --primary: #ffffff;
+            --button-background: #ffffff;
+            --button-text: #000000;
+            --hover-color: #B3B3B3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+        }
+
+        .container {
+            text-align: center; 
+            padding: 2rem;
+            background: var(--box-dark);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 20px; 
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .button-container {
+            margin-top: 20px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            background-color: var(--button-background);
+            color: var(--button-text);
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            border: none;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: var(--hover-color);
+            color: var(--background-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='icons/SYFT-logo-white-on-transparent.png') }}" alt="Syft Logo">
+        </div>
+        <h1>Welcome to Syft Trend Trainer</h1>
+
+        <div class="button-container">
+            <a href="{{ url_for('admin_login') }}"><button>Admin Login</button></a>
+            <a href="{{ url_for('labeler_login') }}"><button>Labeler Login</button></a>
+        </div>
+    </div>
+</body>
+</html>

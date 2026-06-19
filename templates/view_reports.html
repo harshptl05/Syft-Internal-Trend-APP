@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Manage Trend - Syft Internal Trends App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --background-dark: #0F0F0F;
+            --box-dark: #2B2B2B;
+            --text-light: #ffffff;
+            --primary: #ffffff;
+            --hover-primary: #3ba287;
+            --delete-color: #ff4444;
+            --delete-hover: #cc3333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: var(--background-dark);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .trend-container {
+            background: var(--box-dark);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .trend-display {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column; 
+            gap: 10px; 
+            align-items: center;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 0.9rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 250px; /* Limit button width */
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: var(--background-dark);
+        }
+
+        .submit-btn:hover {
+            background: var(--hover-primary);
+        }
+
+        .delete-btn {
+            background: var(--delete-color);
+            color: var(--text-light);
+        }
+
+        .delete-btn:hover {
+            background: var(--delete-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="trend-container">
+        <h1>Edit Trend</h1>
+        <div class="trend-display">
+            <strong>Current Trend:</strong> <span id="trend-name">#CurrentTrend</span>
+        </div>
+        <form method="POST">
+            <div class="form-group">
+                <label for="new-trend">Enter New Trend Name</label>
+                <input type="text" id="new-trend" name="new-trend" placeholder="New trend name" required>
+            </div>
+            <div class="btn-group">
+                <button type="submit" class="btn submit-btn">Submit</button>
+                <button type="button" class="btn delete-btn">Delete Trend</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

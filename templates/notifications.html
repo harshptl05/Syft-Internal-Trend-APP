@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Settings</title>
+    <style>
+        :root {
+            --background-dark: #1a1a2e;
+            --box-dark: #2B2B2B;
+            --text-light: #ffffff;
+            --primary: #4ecca3;
+            --hover-primary: #3ba287;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .settings-container {
+            background: var(--box-dark);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-container {
+            margin-top: 1.5rem;
+        }
+
+        .option {
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--background-dark);
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--hover-primary);
+        }
+
+        input[type="file"] {
+            margin: 20px 0;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .image-grid img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <h1>Platform Settings</h1>
+
+        <div class="option-container">
+            <!-- Zip Upload Section -->
+            <div class="option">
+                <h2>Upload Images</h2>
+                <p>Upload a zip file containing new images for the product pool.</p>
+                <form class="upload-form" action="{{ url_for('image_zip_upload') }}" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="zip_file" accept=".zip" required>
+                    <button type="submit" class="btn">Upload</button>
+                </form>
+            </div>
+
+            <!-- View Images Section -->
+            <div class="option">
+                <h2>View Images</h2>
+                <div class="image-grid">
+                    {% for image in images %}
+                    <img src="{{ url_for('static', filename='images/' ~ image) }}" alt="{{ image }}">
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

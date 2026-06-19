@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+flask_env/
+venv/
+env/
+.venv/
+
+# Secrets / credentials (NEVER commit these)
+static/SECRET/
+
+# Local git mirror / backups
+temp-repo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
